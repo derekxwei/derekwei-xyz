@@ -56,8 +56,26 @@ const PROJECT_ENTRIES = [
     title: 'RowdyHacks XII: full board clear across eight categories',
     href: '/ctf/rowdyhacks-xii/',
     body: 'Twenty-eight writeups spanning web, crypto, forensics, rev, pwn, OSINT, ICS/OT, and misc: from a ret2win overflow and an Erlang/OTP SSH pre-auth RCE to Modbus register analysis and a five-stage 600-point forensics chain.',
-    note: 'Team Difference: 1st of 62 teams, all 28 challenges solved.',
+    note: 'Team Difference: 1st of 62 teams, all 28 challenges solved. 30 challenge writeups published in total.',
     cta: 'Read the writeups',
+    source: null,
+  },
+  {
+    eyebrow: 'RowdyHacks XII · Binary exploitation',
+    title: 'Pre-authentication remote code execution against Erlang/OTP SSH',
+    href: '/ctf/rowdyhacks-2026-beam-me-in/',
+    body: 'Fingerprinted the service from its SSH banner, matched it to published CVE-2025-32433, and confirmed unauthenticated command execution against the organizers’ tunnel using read-only commands. The vulnerability is a disclosed protocol state-machine flaw, not an original finding.',
+    note: null,
+    cta: 'Read the writeup',
+    source: null,
+  },
+  {
+    eyebrow: 'RowdyHacks XII · Memory corruption',
+    title: 'Buffer Overrun: a ret2win stack overflow',
+    href: '/ctf/rowdyhacks-2026-buffer-overrun/',
+    body: 'Overwrote a saved return address in a 32-bit binary with no stack canary and no position-independent executable protection, redirecting execution into a privileged function.',
+    note: null,
+    cta: 'Read the writeup',
     source: null,
   },
   {
@@ -166,38 +184,6 @@ const PROJECT_ENTRIES = [
       Mandarin Chinese. Seeking cybersecurity internships.
     </p>
   </SectionHead>
-
-  <SectionHead width="mid" title="Education" id="education">
-    <ul role="list" class="ledger mt-6 max-w-mid">
-      {
-        EDUCATION.map((entry) => (
-          <li class="lrow sm:grid-cols-[minmax(0,1fr)_auto]">
-            <div>
-              <p class="lname">{entry.school}</p>
-              <p class="mt-0.5 text-sm text-muted">{entry.program}</p>
-              {entry.note && <p class="mt-1 text-sm text-faint">{entry.note}</p>}
-            </div>
-            <p class="lnum sm:pt-1 sm:text-right">{entry.detail}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </SectionHead>
-
-  <SectionHead width="mid" eyebrow="Recognition" title="Scholarships" id="scholarships">
-    <ul role="list" class="ledger mt-6 max-w-mid">
-      {
-        SCHOLARSHIPS.map((s) => (
-          <li class="lrow sm:grid-cols-[minmax(0,1fr)_auto_5rem]">
-            <p class="lname">{s.name}</p>
-            <p class="lmeta sm:pt-1 sm:text-right">{s.institution}</p>
-            <p class="lnum sm:pt-1 sm:text-right">{s.year}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </SectionHead>
-
   <SectionHead width="mid"
     title="Certifications"
     id="certifications"
@@ -276,7 +262,34 @@ const PROJECT_ENTRIES = [
       Roadmap items are goals in progress, not earned credentials.
     </p>
   </SectionHead>
-
+  <SectionHead width="mid" eyebrow="Experience" title="Relevant experience" id="experience">
+    <!-- Dated timeline: the date column stays put so roles scan vertically. -->
+    <ol role="list" class="ledger mt-6 max-w-mid">
+      {
+        EXPERIENCE.map((job) => (
+          <li class="lrow py-6 sm:grid-cols-[minmax(0,1fr)_auto]">
+            <div class="sm:col-start-1">
+              <h3 class="text-lg font-semibold tracking-tight text-ink">{job.role}</h3>
+              <p class="mt-0.5 text-muted">{job.org}</p>
+            </div>
+            <p class="lnum sm:col-start-2 sm:row-start-1 sm:pt-2 sm:text-right">
+              {job.period}
+            </p>
+            <ul
+              role="list"
+              class="mt-3 space-y-1.5 text-sm leading-relaxed text-muted sm:col-span-2"
+            >
+              {job.bullets.map((bullet) => (
+                <li class="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2 before:bg-line-2">
+                  {bullet}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </SectionHead>
   <SectionHead width="mid"
     title="Competition results"
     id="competitions"
@@ -328,8 +341,7 @@ const PROJECT_ENTRIES = [
       )
     }
   </SectionHead>
-
-  <SectionHead width="mid" title="Projects" id="projects">
+  <SectionHead width="mid" title="Projects and publications" id="projects">
     <!-- Published work gets an evidence treatment, not a card: each entry is
          readable in full at its own page, so the rail points there rather than
          summarising twice. -->
@@ -360,36 +372,6 @@ const PROJECT_ENTRIES = [
       }
     </div>
   </SectionHead>
-
-  <SectionHead width="mid" eyebrow="Experience" title="Relevant experience" id="experience">
-    <!-- Dated timeline: the date column stays put so roles scan vertically. -->
-    <ol role="list" class="ledger mt-6 max-w-mid">
-      {
-        EXPERIENCE.map((job) => (
-          <li class="lrow py-6 sm:grid-cols-[minmax(0,1fr)_auto]">
-            <div class="sm:col-start-1">
-              <h3 class="text-lg font-semibold tracking-tight text-ink">{job.role}</h3>
-              <p class="mt-0.5 text-muted">{job.org}</p>
-            </div>
-            <p class="lnum sm:col-start-2 sm:row-start-1 sm:pt-2 sm:text-right">
-              {job.period}
-            </p>
-            <ul
-              role="list"
-              class="mt-3 space-y-1.5 text-sm leading-relaxed text-muted sm:col-span-2"
-            >
-              {job.bullets.map((bullet) => (
-                <li class="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2 before:bg-line-2">
-                  {bullet}
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))
-      }
-    </ol>
-  </SectionHead>
-
   <SectionHead width="mid" eyebrow="Capabilities" title="Technical skills" id="skills">
     <!-- A structured inventory, not a pill wall. No ratings or proficiency
          labels: the credentials and competition results carry that weight. -->
@@ -408,7 +390,35 @@ const PROJECT_ENTRIES = [
       }
     </dl>
   </SectionHead>
-
+  <SectionHead width="mid" title="Education" id="education">
+    <ul role="list" class="ledger mt-6 max-w-mid">
+      {
+        EDUCATION.map((entry) => (
+          <li class="lrow sm:grid-cols-[minmax(0,1fr)_auto]">
+            <div>
+              <p class="lname">{entry.school}</p>
+              <p class="mt-0.5 text-sm text-muted">{entry.program}</p>
+              {entry.note && <p class="mt-1 text-sm text-faint">{entry.note}</p>}
+            </div>
+            <p class="lnum sm:pt-1 sm:text-right">{entry.detail}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </SectionHead>
+  <SectionHead width="mid" eyebrow="Recognition" title="Scholarships" id="scholarships">
+    <ul role="list" class="ledger mt-6 max-w-mid">
+      {
+        SCHOLARSHIPS.map((s) => (
+          <li class="lrow sm:grid-cols-[minmax(0,1fr)_auto_5rem]">
+            <p class="lname">{s.name}</p>
+            <p class="lmeta sm:pt-1 sm:text-right">{s.institution}</p>
+            <p class="lnum sm:pt-1 sm:text-right">{s.year}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </SectionHead>
   <SectionHead width="mid" title="Leadership and activities" id="leadership">
     <ul role="list" class="ledger mt-6 max-w-mid">
       {

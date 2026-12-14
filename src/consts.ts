@@ -311,6 +311,12 @@ export const COMPETITIONS: readonly Competition[] = [
     writeup: { label: 'Read the RowdyHacks writeups', href: '/ctf/rowdyhacks-xii/' },
   },
   {
+    name: 'Hacktoberfest Hack Day (UTSA RowdyLaunch)',
+    kind: 'Open-source hackathon',
+    result:
+      '1st overall, two-person team, for NeuroLens, a brain tumor visualization and treatment simulation tool (October 2026)',
+  },
+  {
     name: 'THEM?!CTF',
     kind: 'Capture the Flag',
     result: '1st place, Team idktheflag (2026)',
@@ -345,12 +351,21 @@ export const COMPETITIONS: readonly Competition[] = [
     name: 'UND CyberHawks National CTF',
     kind: 'National Capture the Flag, University of North Dakota',
     result:
-      '48th of 217 teams in qualifiers, all 10 challenges solved, 7,150 points, Team idktheflag; advanced to the national finals',
+      '2nd on the Hack The Box leaderboard at the in-person national finals, Team idktheflag; 48th of 217 teams in qualifying, all 10 challenges solved, 7,150 points (2026)',
     verifyUrl:
       'https://www.credly.com/badges/83a69483-710c-42de-9c75-26992d660353/public_url',
   },
+  {
+    name: 'Dell Technologies Social Impact AI Datathon',
+    kind: 'Artificial intelligence datathon',
+    result: 'Semifinalist, top 12 teams (November 2026)',
+  },
   { name: 'Squ1rrel CTF', kind: 'Capture the Flag' },
-  { name: 'CyberPatriot', kind: 'National Youth Cyber Defense Competition' },
+  {
+    name: 'CyberPatriot',
+    kind: 'National Youth Cyber Defense Competition',
+    result: "Phoenix Award / Best Rookie Team, San Antonio Mayor's Cyber Cup (2022)",
+  },
 ];
 
 export interface CtfEvent {
@@ -452,7 +467,7 @@ export const EDUCATION: readonly EducationEntry[] = [
   },
   {
     school: 'MacArthur High School / NEISD Institute of CyberSecurity and Innovation (iCSI)',
-    program: 'High school diploma',
+    program: 'High School Diploma',
     detail: 'May 2026',
     note: "Member of iCSI's second four-year cybersecurity graduating class",
   },
@@ -462,23 +477,25 @@ export interface Scholarship {
   name: string;
   institution: string;
   year: string;
-  /** Merit award amount. Omit when not applicable. */
-  amount?: string;
 }
 
-/** Verified merit scholarships. Merit awards only, never need-based aid. */
+/**
+ * Verified merit scholarships. Merit awards only, never need-based aid.
+ *
+ * Award amounts are deliberately not recorded. Resume review advised listing
+ * scholarships as recognitions without the dollar figure, and nothing renders
+ * the amount, so holding it here only published it in the site source.
+ */
 export const SCHOLARSHIPS: readonly Scholarship[] = [
   {
     name: 'Distinguished Presidential Scholarship',
     institution: 'University of Texas at San Antonio',
     year: '2026',
-    amount: '$5,000',
   },
   {
     name: 'Honors College Collaborative Scholarship',
     institution: 'University of Texas at San Antonio',
     year: '2026',
-    amount: '$1,000',
   },
 ];
 
@@ -582,11 +599,12 @@ export const LEADERSHIP = [
   {
     role: 'Logistics Team Member, Rowdy CyberCon',
     period: 'Aug 2026 to Present',
-    detail: 'Plan event logistics and manage the logistics budget for the conference',
+    detail:
+      'Plan event logistics and manage the logistics budget for a student-run conference that drew over 400 attendees, 20 workshops, and a 50-challenge Capture the Flag',
   },
   {
     role: 'Education Mentor, NEISD iCSI',
-    period: '2023 to Present',
+    period: '2022 to Present',
     detail:
       'Mentor incoming students and teach introductory cybersecurity topics in a hands-on classroom setting',
   },
